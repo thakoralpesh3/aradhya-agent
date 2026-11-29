@@ -15,7 +15,7 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 
 sys.path.insert(0, "/home/alpesh/chamunda_re_enterprise")
-sys.path.insert(0, "/home/alpesh/jarvis-agent")
+sys.path.insert(0, "/home/alpesh/aradhya-agent")
 
 from webar_engine_guide import get_webar_engine, ChamundaWebAREngineGuide
 from night_locker_engine import get_night_locker_manager, ChamundaNightLockerManager

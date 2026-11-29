@@ -14,7 +14,7 @@ import subprocess
 from pathlib import Path
 from typing import Optional
 
-# Ensure jarvis-agent root is in sys.path
+# Ensure aradhya-agent root is in sys.path
 sys.path.insert(0, str(Path(__file__).parent.parent.resolve()))
 
 from config.settings import JarvisConfig, load_config

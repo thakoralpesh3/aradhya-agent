@@ -95,7 +95,7 @@ def test_desktop_launchers_exist():
     """Verify that Aradhya desktop launchers and assets exist and legacy Arohi files are removed."""
     desktop_file = Path("/home/alpesh/Desktop/Aradhya.desktop")
     app_file = Path("/home/alpesh/.local/share/applications/aradhya.desktop")
-    svg_file = Path("/home/alpesh/jarvis-agent/assets/aradhya.svg")
+    svg_file = Path("/home/alpesh/aradhya-agent/assets/aradhya.svg")
 
     assert desktop_file.exists()
     assert app_file.exists()

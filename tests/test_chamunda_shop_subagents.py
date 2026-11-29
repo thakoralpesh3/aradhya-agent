@@ -14,7 +14,7 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 
 RE_DIR = Path("/home/alpesh/chamunda_re_enterprise")
-JARVIS_DIR = Path("/home/alpesh/jarvis-agent")
+JARVIS_DIR = Path("/home/alpesh/aradhya-agent")
 
 if str(RE_DIR) not in sys.path:
     sys.path.insert(0, str(RE_DIR))

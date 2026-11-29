@@ -1,7 +1,7 @@
 {
   "cloud_sync_tools": {
     "module": "tools.cloud_sync_tools",
-    "file": "/home/alpesh/jarvis-agent/tools/cloud_sync_tools.py",
+    "file": "/home/alpesh/aradhya-agent/tools/cloud_sync_tools.py",
     "functions": [
       "Any",
       "Dict",
@@ -14,14 +14,14 @@
   },
   "briefing_tools": {
     "module": "tools.briefing_tools",
-    "file": "/home/alpesh/jarvis-agent/tools/briefing_tools.py",
+    "file": "/home/alpesh/aradhya-agent/tools/briefing_tools.py",
     "functions": [
       "get_daily_briefing"
     ]
   },
   "laptop_tools": {
     "module": "tools.laptop_tools",
-    "file": "/home/alpesh/jarvis-agent/tools/laptop_tools.py",
+    "file": "/home/alpesh/aradhya-agent/tools/laptop_tools.py",
     "functions": [
       "Any",
       "Dict",
@@ -53,7 +53,7 @@
   },
   "evolution_tools": {
     "module": "tools.evolution_tools",
-    "file": "/home/alpesh/jarvis-agent/tools/evolution_tools.py",
+    "file": "/home/alpesh/aradhya-agent/tools/evolution_tools.py",
     "functions": [
       "Any",
       "Dict",
@@ -67,7 +67,7 @@
   },
   "mark8_tools": {
     "module": "tools.mark8_tools",
-    "file": "/home/alpesh/jarvis-agent/tools/mark8_tools.py",
+    "file": "/home/alpesh/aradhya-agent/tools/mark8_tools.py",
     "functions": [
       "Any",
       "Dict",
@@ -87,7 +87,7 @@
   },
   "language_tools": {
     "module": "tools.language_tools",
-    "file": "/home/alpesh/jarvis-agent/tools/language_tools.py",
+    "file": "/home/alpesh/aradhya-agent/tools/language_tools.py",
     "functions": [
       "Any",
       "Dict",
@@ -98,7 +98,7 @@
   },
   "innovations_suite_tools": {
     "module": "tools.innovations_suite_tools",
-    "file": "/home/alpesh/jarvis-agent/tools/innovations_suite_tools.py",
+    "file": "/home/alpesh/aradhya-agent/tools/innovations_suite_tools.py",
     "functions": [
       "Any",
       "Dict",
@@ -116,7 +116,7 @@
   },
   "model_tools": {
     "module": "tools.model_tools",
-    "file": "/home/alpesh/jarvis-agent/tools/model_tools.py",
+    "file": "/home/alpesh/aradhya-agent/tools/model_tools.py",
     "functions": [
       "Any",
       "Dict",
@@ -129,7 +129,7 @@
   },
   "turbo_speed_tools": {
     "module": "tools.turbo_speed_tools",
-    "file": "/home/alpesh/jarvis-agent/tools/turbo_speed_tools.py",
+    "file": "/home/alpesh/aradhya-agent/tools/turbo_speed_tools.py",
     "functions": [
       "Optional",
       "boost_laptop_to_max_speed",
@@ -139,7 +139,7 @@
   },
   "system_tools": {
     "module": "tools.system_tools",
-    "file": "/home/alpesh/jarvis-agent/tools/system_tools.py",
+    "file": "/home/alpesh/aradhya-agent/tools/system_tools.py",
     "functions": [
       "Any",
       "Dict",
@@ -154,7 +154,7 @@
   },
   "chamunda_ceo_tools": {
     "module": "tools.chamunda_ceo_tools",
-    "file": "/home/alpesh/jarvis-agent/tools/chamunda_ceo_tools.py",
+    "file": "/home/alpesh/aradhya-agent/tools/chamunda_ceo_tools.py",
     "functions": [
       "Any",
       "Dict",
@@ -232,7 +232,7 @@
   },
   "interactive_tools": {
     "module": "tools.interactive_tools",
-    "file": "/home/alpesh/jarvis-agent/tools/interactive_tools.py",
+    "file": "/home/alpesh/aradhya-agent/tools/interactive_tools.py",
     "functions": [
       "Any",
       "Dict",
@@ -248,7 +248,7 @@
   },
   "browser_controller": {
     "module": "tools.browser_controller",
-    "file": "/home/alpesh/jarvis-agent/tools/browser_controller.py",
+    "file": "/home/alpesh/aradhya-agent/tools/browser_controller.py",
     "functions": [
       "Any",
       "BrowserAutomationSession",
@@ -272,7 +272,7 @@
   },
   "system_optimizer_tools": {
     "module": "tools.system_optimizer_tools",
-    "file": "/home/alpesh/jarvis-agent/tools/system_optimizer_tools.py",
+    "file": "/home/alpesh/aradhya-agent/tools/system_optimizer_tools.py",
     "functions": [
       "Optional",
       "diagnose_hang_and_lag_causes",
@@ -285,7 +285,7 @@
   },
   "stay_awake_tools": {
     "module": "tools.stay_awake_tools",
-    "file": "/home/alpesh/jarvis-agent/tools/stay_awake_tools.py",
+    "file": "/home/alpesh/aradhya-agent/tools/stay_awake_tools.py",
     "functions": [
       "Any",
       "Dict",
@@ -297,7 +297,7 @@
   },
   "agent_commander_tools": {
     "module": "tools.agent_commander_tools",
-    "file": "/home/alpesh/jarvis-agent/tools/agent_commander_tools.py",
+    "file": "/home/alpesh/aradhya-agent/tools/agent_commander_tools.py",
     "functions": [
       "Any",
       "Dict",
@@ -312,7 +312,7 @@
   },
   "security_tools": {
     "module": "tools.security_tools",
-    "file": "/home/alpesh/jarvis-agent/tools/security_tools.py",
+    "file": "/home/alpesh/aradhya-agent/tools/security_tools.py",
     "functions": [
       "Any",
       "Dict",
@@ -327,7 +327,7 @@
   },
   "laptop_work_tools": {
     "module": "tools.laptop_work_tools",
-    "file": "/home/alpesh/jarvis-agent/tools/laptop_work_tools.py",
+    "file": "/home/alpesh/aradhya-agent/tools/laptop_work_tools.py",
     "functions": [
       "Any",
       "Dict",
@@ -356,7 +356,7 @@
   },
   "learning_tools": {
     "module": "tools.learning_tools",
-    "file": "/home/alpesh/jarvis-agent/tools/learning_tools.py",
+    "file": "/home/alpesh/aradhya-agent/tools/learning_tools.py",
     "functions": [
       "LearningToolProvider",
       "Optional"
@@ -364,7 +364,7 @@
   },
   "tool_registry": {
     "module": "tools.tool_registry",
-    "file": "/home/alpesh/jarvis-agent/tools/tool_registry.py",
+    "file": "/home/alpesh/aradhya-agent/tools/tool_registry.py",
     "functions": [
       "Any",
       "Callable",
@@ -376,7 +376,7 @@
   },
   "autonomous_creator_tools": {
     "module": "tools.autonomous_creator_tools",
-    "file": "/home/alpesh/jarvis-agent/tools/autonomous_creator_tools.py",
+    "file": "/home/alpesh/aradhya-agent/tools/autonomous_creator_tools.py",
     "functions": [
       "Any",
       "Optional",
@@ -387,7 +387,7 @@
   },
   "web_tools": {
     "module": "tools.web_tools",
-    "file": "/home/alpesh/jarvis-agent/tools/web_tools.py",
+    "file": "/home/alpesh/aradhya-agent/tools/web_tools.py",
     "functions": [
       "Optional",
       "fetch_url",
@@ -396,7 +396,7 @@
   },
   "vision_tools": {
     "module": "tools.vision_tools",
-    "file": "/home/alpesh/jarvis-agent/tools/vision_tools.py",
+    "file": "/home/alpesh/aradhya-agent/tools/vision_tools.py",
     "functions": [
       "Optional",
       "Path",
@@ -406,7 +406,7 @@
   },
   "ironman_protocols": {
     "module": "tools.ironman_protocols",
-    "file": "/home/alpesh/jarvis-agent/tools/ironman_protocols.py",
+    "file": "/home/alpesh/aradhya-agent/tools/ironman_protocols.py",
     "functions": [
       "Any",
       "Dict",
@@ -419,7 +419,7 @@
   },
   "universal_resumer_tools": {
     "module": "tools.universal_resumer_tools",
-    "file": "/home/alpesh/jarvis-agent/tools/universal_resumer_tools.py",
+    "file": "/home/alpesh/aradhya-agent/tools/universal_resumer_tools.py",
     "functions": [
       "Any",
       "Dict",

@@ -77,7 +77,7 @@ class SystemOptimizer:
                     continue
 
                 # Protect anything related to Antigravity, active IDE, or Aradhya agent
-                if any(ide in cmdline for ide in ["antigravity", "jarvis-agent", "main.py", "supervisor.py"]):
+                if any(ide in cmdline for ide in ["antigravity", "aradhya-agent", "main.py", "supervisor.py"]):
                     protected.add(proc.info['pid'])
                     continue
 

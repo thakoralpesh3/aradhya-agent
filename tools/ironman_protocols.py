@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any, Dict, Optional
 
 
-SOUNDS_DIR = Path("/home/alpesh/jarvis-agent/assets/sounds")
+SOUNDS_DIR = Path("/home/alpesh/aradhya-agent/assets/sounds")
 
 
 def play_stark_sound(sound_name: str = "ack") -> str:

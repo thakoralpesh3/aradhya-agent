@@ -14,7 +14,7 @@ from pathlib import Path
 
 # Add paths
 CHAMUNDA_DIR = Path("/home/alpesh/chamunda_re_enterprise")
-JARVIS_DIR = Path("/home/alpesh/jarvis-agent")
+JARVIS_DIR = Path("/home/alpesh/aradhya-agent")
 
 sys.path.insert(0, str(CHAMUNDA_DIR))
 sys.path.insert(0, str(JARVIS_DIR))

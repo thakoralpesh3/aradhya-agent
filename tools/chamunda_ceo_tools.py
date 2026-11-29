@@ -580,7 +580,7 @@ def chamunda_generate_wholesale_po(supplier_name: str = "Royal Enfield OEM Genui
     Args:
         supplier_name: Name of the OEM distributor or vendor.
     """
-    sys.path.insert(0, "/home/alpesh/jarvis-agent")
+    sys.path.insert(0, "/home/alpesh/aradhya-agent")
     from core.wholesale_po_engine import WholesalePOEngine
     po_eng = WholesalePOEngine()
     po = po_eng.generate_low_stock_purchase_order(supplier_name=supplier_name)

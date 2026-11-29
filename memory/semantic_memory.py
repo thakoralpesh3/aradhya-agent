@@ -13,7 +13,7 @@ Analyze the recent interaction between the user and JARVIS. Extract any new, dur
 Categories:
 - 'preference': Tool preferences, code style, UI themes, communication style (e.g., 'prefers concise answers', 'uses Python 3.12').
 - 'user_fact': Role, occupation, location, name, background (e.g., 'name is Alpesh', 'backend engineer').
-- 'project_context': Active projects, repository paths, tech stacks (e.g., 'working on jarvis-agent').
+- 'project_context': Active projects, repository paths, tech stacks (e.g., 'working on aradhya-agent').
 - 'system': OS, shell, hardware, installed tools (e.g., 'running Linux Mint', 'uses bash').
 - 'habit': Daily routines, recurring workflows.
 

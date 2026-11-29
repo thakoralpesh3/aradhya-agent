@@ -20,7 +20,7 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 
 sys.path.insert(0, "/home/alpesh/chamunda_re_enterprise")
-sys.path.insert(0, "/home/alpesh/jarvis-agent")
+sys.path.insert(0, "/home/alpesh/aradhya-agent")
 
 from kalpavriksha_growth_engine import get_kalpavriksha_engine, ChamundaKalpavrikshaEngine, OFFICIAL_WHATSAPP_HELPLINE
 from core.agent_commander import AgentCommander

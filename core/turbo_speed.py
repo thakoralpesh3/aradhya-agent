@@ -128,7 +128,7 @@ class TurboSpeedEngine:
                 continue
 
         # Prune temporary files from project workspaces
-        workspace = Path("/home/alpesh/jarvis-agent")
+        workspace = Path("/home/alpesh/aradhya-agent")
         if workspace.exists():
             for tmp in workspace.glob("**/__pycache__/*.pyc"):
                 try:

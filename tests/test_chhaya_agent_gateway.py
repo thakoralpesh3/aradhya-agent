@@ -12,7 +12,7 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 
 sys.path.insert(0, "/home/alpesh/chamunda_re_enterprise")
-sys.path.insert(0, "/home/alpesh/jarvis-agent")
+sys.path.insert(0, "/home/alpesh/aradhya-agent")
 
 from chhaya_agent_gateway import get_chhaya_agent_gateway, OFFICIAL_WHATSAPP_HELPLINE
 from app import app as workshop_app

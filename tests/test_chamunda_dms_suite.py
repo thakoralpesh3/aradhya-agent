@@ -16,7 +16,7 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 
 sys.path.insert(0, "/home/alpesh/chamunda_re_enterprise")
-sys.path.insert(0, "/home/alpesh/jarvis-agent")
+sys.path.insert(0, "/home/alpesh/aradhya-agent")
 
 from dms_enterprise_suite_engine import (
     get_dms_suite_engine,

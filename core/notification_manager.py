@@ -22,7 +22,7 @@ from tools.ironman_protocols import play_stark_sound
 
 NOTIF_DIR = DEFAULT_CONFIG_DIR / "notifications"
 NOTIF_HISTORY_FILE = DEFAULT_CONFIG_DIR / "notification_history.json"
-ICON_PATH = "/home/alpesh/jarvis-agent/assets/jarvis.svg"
+ICON_PATH = "/home/alpesh/aradhya-agent/assets/aradhya.svg"
 
 
 class NotificationManager:

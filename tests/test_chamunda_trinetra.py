@@ -15,7 +15,7 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 
 sys.path.insert(0, "/home/alpesh/chamunda_re_enterprise")
-sys.path.insert(0, "/home/alpesh/jarvis-agent")
+sys.path.insert(0, "/home/alpesh/aradhya-agent")
 
 from schematics_3d_engine import get_schematics_3d_engine, Chamunda3DSchematicsManager
 from borescope_inspection_engine import get_borescope_engine, ChamundaBorescopeEngine

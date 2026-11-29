@@ -21,7 +21,7 @@ from tools.ironman_protocols import play_stark_sound
 # Default process names and identifiers representing active work
 WORK_PROCESS_PATTERNS: Set[str] = {
     # Antigravity & AI Development
-    "antigravity", "jarvis-agent", "supervisor.py",
+    "antigravity", "aradhya-agent", "supervisor.py",
 
     # Office Suites & Document Editors
     "libreoffice", "soffice.bin", "soffice", "oosplash",

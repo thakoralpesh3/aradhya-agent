@@ -118,5 +118,5 @@ def launch_arc_reactor_hud() -> str:
     Launch the translucent floating Stark Arc-Reactor Desktop HUD widget on the Linux desktop.
     """
     import subprocess
-    subprocess.Popen(["python3", "/home/alpesh/jarvis-agent/ui/arc_reactor_hud.py"], start_new_session=True)
+    subprocess.Popen(["python3", "/home/alpesh/aradhya-agent/ui/arc_reactor_hud.py"], start_new_session=True)
     return "Stark Arc-Reactor Desktop HUD widget launched on your desktop, Sir."

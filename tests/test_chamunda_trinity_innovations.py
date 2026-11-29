@@ -13,7 +13,7 @@ from fastapi.testclient import TestClient
 
 # Add paths
 SYS_PATH_ENTERPRISE = "/home/alpesh/chamunda_re_enterprise"
-SYS_PATH_JARVIS = "/home/alpesh/jarvis-agent"
+SYS_PATH_JARVIS = "/home/alpesh/aradhya-agent"
 if SYS_PATH_ENTERPRISE not in sys.path:
     sys.path.insert(0, SYS_PATH_ENTERPRISE)
 if SYS_PATH_JARVIS not in sys.path:
