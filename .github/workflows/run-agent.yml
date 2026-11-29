@@ -1,10 +1,10 @@
-name: Run Jarvis Agent
+name: Run Aradhya Agent
 
 on:
   workflow_dispatch:
     inputs:
       prompt:
-        description: 'Command or Instruction for Jarvis'
+        description: 'Command or Instruction for Aradhya Agent'
         required: false
         default: 'Run self-diagnostics and report status'
 
@@ -12,7 +12,7 @@ permissions:
   contents: read
 
 jobs:
-  run-jarvis:
+  run-aradhya:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
@@ -28,6 +28,6 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Execute Jarvis Instruction
+      - name: Execute Aradhya Instruction
         run: |
           python main.py --prompt "${{ github.event.inputs.prompt }}" || true

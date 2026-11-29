@@ -1,4 +1,4 @@
-name: Jarvis Agent CI
+name: Aradhya Agent CI
 
 on:
   push:
