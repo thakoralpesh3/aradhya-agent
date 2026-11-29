@@ -8,7 +8,7 @@
 # ==============================================================================
 
 sleep 3
-cd /home/alpesh/jarvis-agent || exit 1
+cd /home/alpesh/aradhya-agent || exit 1
 export DISPLAY="${DISPLAY:-:0}"
 export XAUTHORITY="${XAUTHORITY:-$HOME/.Xauthority}"
 
@@ -24,4 +24,4 @@ if yt.is_daily_run_due():
 " >/dev/null 2>&1 &
 
 # 2. Launch Aradhya Unified Interface in styled terminal
-gnome-terminal --title="Aradhya AI Assistant" --geometry=110x32 -- /home/alpesh/jarvis-agent/launch_jarvis.sh
+gnome-terminal --title="Aradhya AI Assistant" --geometry=110x32 -- /home/alpesh/aradhya-agent/launch_aradhya.sh

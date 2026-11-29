@@ -1,7 +1,7 @@
 services:
-  jarvis-agent:
+  aradhya-agent:
     build: .
-    container_name: jarvis_agent
+    container_name: aradhya_agent
     restart: unless-stopped
     environment:
       - PYTHONUNBUFFERED=1
