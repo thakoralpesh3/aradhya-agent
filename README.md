@@ -1,3 +1,7 @@
+# Aradhya Agent (`thakoralpesh3/aradhya-agent`)
+
+Autonomous OS Commander, Royal Enfield Dealership Executive AI, and Multi-Agent Orchestrator for Linux Mint (formerly `jarvis-agent`).
+
 1. **🌌 Project Mark VIII Next-Gen Super-Intelligence:**
    - **🔌 Live Royal Enfield ECU OBD-II Telemetry (`/ecu`, `/dtc`, `/clear-dtc`):** Live sensor stream and DTC fault code erasure.
    - **🧩 Interactive Factory Torque & Bolt Sequence Guide (`/torque`):** Exact Nm ratings and tightening sequences for RE engines.
@@ -14,7 +18,7 @@
    - **🏍️ Chamunda Riders Club Concierge (`/rides`):** Automated WhatsApp campaigns for community rides.
    - **📦 Automated Low-Stock Wholesale PO Dispatcher (`/po`):** Formal supplier PO generation.
    - **📊 Competitor Price & Margin Optimizer (`/price`):** Market price benchmarking and margin targets.
-   - **🎙️ Hands-Free Wake Word Engine (`/wake`):** Background "Hey JARVIS" listener.
+   - **🎙️ Hands-Free Wake Word Engine (`/wake`):** Background "Hey Aradhya" / "Hey JARVIS" listener.
    - **👁️ Proactive Vision "Silent Shadow" Co-Pilot (`/shadow`):** Proactive error trace monitor.
    - **📊 Translucent Stark Arc-Reactor Desktop HUD (`/hud`):** Pinned desktop telemetry widget.
 
@@ -67,9 +71,9 @@
 ## 🚀 Usage
 
 ### 1. Hands-Free Voice Assistant Mode
-Talk directly to JARVIS through your microphone:
+Talk directly to Aradhya through your microphone:
 ```bash
-cd /home/alpesh/jarvis-agent
+cd /home/alpesh/aradhya-agent
 python3 main.py --voice
 ```
 
@@ -80,7 +84,7 @@ python3 main.py
 *(Inside interactive chat, type `/voice` to toggle voice replies on/off)*
 
 ### 3. Example Voice / Text Commands
-- *"Hey JARVIS, turn the volume up to 80% and play music."*
+- *"Hey Aradhya, turn the volume up to 80% and play music."*
 - *"Check my laptop battery percentage and remaining time."*
 - *"Open GitHub and take a screenshot of my screen."*
 - *"Lock my laptop screen."*
@@ -92,7 +96,7 @@ python3 main.py
 ## 🏗️ Architecture
 
 ```text
-jarvis-agent/
+aradhya-agent/
 ├── config/
 │   └── settings.py          # Settings and YAML configuration loader
 ├── memory/
@@ -132,7 +136,7 @@ export GEMINI_API_KEY="your_api_key_here"
 ### 2. Launch Interactive Mode
 
 ```bash
-cd /home/alpesh/jarvis-agent
+cd /home/alpesh/aradhya-agent
 python3 main.py
 ```
 
@@ -147,7 +151,7 @@ python3 main.py --prompt "Check my disk space and summarize system memory usage"
 Inside the interactive chat, you can type:
 - `/memory` or `/profile` — View all stored facts, preferences, and system specs.
 - `/lessons` or `/rules` — View learned error-avoidance rules.
-- `/skills` or `/tools` — View dynamic tools created by JARVIS.
+- `/skills` or `/tools` — View dynamic tools created by Aradhya.
 - `/clear` — Reset current conversation buffer.
 - `/stats` — Show status banner with total learned items.
 - `/exit` — Exit the assistant.
