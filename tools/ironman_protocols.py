@@ -163,9 +163,13 @@ def execute_ironman_protocol(protocol_name: str = "House Party", extra_params: s
     elif "sentry" in prot or "security" in prot:
         # Lock screen and notify
         try:
-            commands = ["cinnamon-screensaver-command -l", "gnome-screensaver-command -l", "xdg-screensaver lock"]
+            commands = [
+                ["cinnamon-screensaver-command", "-l"],
+                ["gnome-screensaver-command", "-l"],
+                ["xdg-screensaver", "lock"],
+            ]
             for cmd in commands:
-                if subprocess.run(cmd, shell=True, capture_output=True).returncode == 0:
+                if shutil.which(cmd[0]) and subprocess.run(cmd, capture_output=True).returncode == 0:
                     break
         except Exception:
             pass
@@ -173,15 +177,15 @@ def execute_ironman_protocol(protocol_name: str = "House Party", extra_params: s
 
     elif "focus" in prot:
         # Mute sounds, optimize environment
-        subprocess.run("pactl set-sink-volume @DEFAULT_SINK@ 25%", shell=True, capture_output=True)
+        subprocess.run(["pactl", "set-sink-volume", "@DEFAULT_SINK@", "25%"], capture_output=True)
         _send_protocol_notification("Focus Mode Active", "Distractions minimized. Audio balanced.", urgency="low")
         return "Focus Protocol engaged, Sir. Ambient volume normalized to 25% and non-essential visual interruptions suppressed."
 
     elif "stealth" in prot:
         # Dim brightness, lower volume
         if shutil.which("brightnessctl"):
-            subprocess.run("brightnessctl set 20%", shell=True, capture_output=True)
-        subprocess.run("pactl set-sink-volume @DEFAULT_SINK@ 10%", shell=True, capture_output=True)
+            subprocess.run(["brightnessctl", "set", "20%"], capture_output=True)
+        subprocess.run(["pactl", "set-sink-volume", "@DEFAULT_SINK@", "10%"], capture_output=True)
         return "Stealth Protocol active, Sir. Screen luminescence reduced to 20%, acoustic signature minimized."
 
     else:

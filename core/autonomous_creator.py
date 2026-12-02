@@ -208,7 +208,7 @@ Ensure the project is self-contained, robust, handles errors gracefully, and has
                 # Default sanity check: python3 -m py_compile on python files
                 for f_rel in created_files:
                     if f_rel.endswith(".py"):
-                        res = subprocess.run(f"python3 -m py_compile {project_dir / f_rel}", shell=True, capture_output=True, text=True)
+                        res = subprocess.run(["python3", "-m", "py_compile", str(project_dir / f_rel)], capture_output=True, text=True)
                         if res.returncode != 0:
                             test_output += f"Syntax error in {f_rel}: {res.stderr}\n"
 

@@ -32,12 +32,12 @@ def set_system_volume(volume_percent: int) -> str:
     vol = max(0, min(100, int(volume_percent)))
     # Try pactl first
     if shutil.which("pactl"):
-        res = subprocess.run(f"pactl set-sink-volume @DEFAULT_SINK@ {vol}%", shell=True, capture_output=True, text=True)
+        res = subprocess.run(["pactl", "set-sink-volume", "@DEFAULT_SINK@", f"{vol}%"], capture_output=True, text=True)
         if res.returncode == 0:
             return f"System volume set to {vol}%."
     # Fallback to amixer
     if shutil.which("amixer"):
-        subprocess.run(f"amixer -D pulse sset Master {vol}%", shell=True, capture_output=True, text=True)
+        subprocess.run(["amixer", "-D", "pulse", "sset", "Master", f"{vol}%"], capture_output=True, text=True)
         return f"System volume set to {vol}% via amixer."
     return "Error: Could not adjust volume. Neither 'pactl' nor 'amixer' were found."
 
@@ -52,10 +52,10 @@ def change_system_volume(delta_percent: int) -> str:
     sign = "+" if delta_percent >= 0 else "-"
     val = abs(int(delta_percent))
     if shutil.which("pactl"):
-        subprocess.run(f"pactl set-sink-volume @DEFAULT_SINK@ {sign}{val}%", shell=True, capture_output=True)
+        subprocess.run(["pactl", "set-sink-volume", "@DEFAULT_SINK@", f"{sign}{val}%"], capture_output=True)
         return f"System volume adjusted by {sign}{val}%."
     if shutil.which("amixer"):
-        subprocess.run(f"amixer -D pulse sset Master {val}%{sign}", shell=True, capture_output=True)
+        subprocess.run(["amixer", "-D", "pulse", "sset", "Master", f"{val}%{sign}"], capture_output=True)
         return f"System volume adjusted by {sign}{val}%."
     return "Error: Volume adjustment tool not found."
 
@@ -65,10 +65,10 @@ def toggle_system_mute() -> str:
     Toggle audio mute on or off.
     """
     if shutil.which("pactl"):
-        subprocess.run("pactl set-sink-mute @DEFAULT_SINK@ toggle", shell=True, capture_output=True)
+        subprocess.run(["pactl", "set-sink-mute", "@DEFAULT_SINK@", "toggle"], capture_output=True)
         return "Audio mute toggled."
     if shutil.which("amixer"):
-        subprocess.run("amixer -D pulse set Master 1+ toggle", shell=True, capture_output=True)
+        subprocess.run(["amixer", "-D", "pulse", "set", "Master", "1+", "toggle"], capture_output=True)
         return "Audio mute toggled via amixer."
     return "Error: Audio control tool not found."
 
@@ -81,8 +81,9 @@ def control_media_player(action: str) -> str:
         action: One of 'play', 'pause', 'play-pause', 'next', 'previous', 'stop'.
     """
     action_clean = action.strip().lower()
-    if shutil.which("playerctl"):
-        subprocess.run(f"playerctl {action_clean}", shell=True, capture_output=True)
+    allowed_actions = {"play", "pause", "play-pause", "next", "previous", "stop"}
+    if shutil.which("playerctl") and action_clean in allowed_actions:
+        subprocess.run(["playerctl", action_clean], capture_output=True)
         return f"Media command '{action_clean}' executed."
     
     # Fallback to key simulation using xdotool if playerctl not present
@@ -95,7 +96,7 @@ def control_media_player(action: str) -> str:
         "stop": "XF86AudioStop"
     }
     if action_clean in key_map and shutil.which("xdotool"):
-        subprocess.run(f"xdotool key {key_map[action_clean]}", shell=True, capture_output=True)
+        subprocess.run(["xdotool", "key", key_map[action_clean]], capture_output=True)
         return f"Media key '{key_map[action_clean]}' pressed."
 
     return f"Media action '{action}' performed."
@@ -110,10 +111,10 @@ def set_screen_brightness(level_percent: int) -> str:
     """
     level = max(5, min(100, int(level_percent)))
     if shutil.which("brightnessctl"):
-        subprocess.run(f"brightnessctl set {level}%", shell=True, capture_output=True)
+        subprocess.run(["brightnessctl", "set", f"{level}%"], capture_output=True)
         return f"Screen brightness set to {level}%."
     if shutil.which("xbacklight"):
-        subprocess.run(f"xbacklight -set {level}", shell=True, capture_output=True)
+        subprocess.run(["xbacklight", "-set", str(level)], capture_output=True)
         return f"Screen brightness set to {level}%."
     return "Note: Brightness control utility ('brightnessctl' or 'xbacklight') not detected."
 
@@ -125,11 +126,11 @@ def change_screen_brightness(delta_percent: int) -> str:
     sign = "+" if delta_percent >= 0 else "-"
     val = abs(int(delta_percent))
     if shutil.which("brightnessctl"):
-        subprocess.run(f"brightnessctl set {val}%{sign}", shell=True, capture_output=True)
+        subprocess.run(["brightnessctl", "set", f"{val}%{sign}"], capture_output=True)
         return f"Screen brightness adjusted by {sign}{val}%."
     if shutil.which("xbacklight"):
         op = "-inc" if delta_percent >= 0 else "-dec"
-        subprocess.run(f"xbacklight {op} {val}", shell=True, capture_output=True)
+        subprocess.run(["xbacklight", op, str(val)], capture_output=True)
         return f"Screen brightness adjusted by {sign}{val}%."
     return "Note: Brightness control utility not detected."
 
@@ -160,14 +161,14 @@ def lock_laptop_screen() -> str:
     Immediately lock the laptop screen for security.
     """
     commands = [
-        "cinnamon-screensaver-command -l",
-        "gnome-screensaver-command -l",
-        "xdg-screensaver lock",
-        "loginctl lock-session",
-        "xflock4"
+        ["cinnamon-screensaver-command", "-l"],
+        ["gnome-screensaver-command", "-l"],
+        ["xdg-screensaver", "lock"],
+        ["loginctl", "lock-session"],
+        ["xflock4"],
     ]
     for cmd in commands:
-        if subprocess.run(cmd, shell=True, capture_output=True).returncode == 0:
+        if shutil.which(cmd[0]) and subprocess.run(cmd, capture_output=True).returncode == 0:
             return "Screen locked successfully."
     return "Command executed to lock session."
 
@@ -182,7 +183,7 @@ def list_active_windows() -> str:
     List all currently open application windows on the desktop.
     """
     if shutil.which("wmctrl"):
-        res = subprocess.run("wmctrl -l -x", shell=True, capture_output=True, text=True)
+        res = subprocess.run(["wmctrl", "-l", "-x"], capture_output=True, text=True)
         if res.returncode == 0 and res.stdout.strip():
             lines = res.stdout.strip().split("\n")
             formatted = ["Active Desktop Windows:\n"]
@@ -205,7 +206,7 @@ def focus_window_by_title(window_title_keyword: str) -> str:
         window_title_keyword: Keyword in the window title or app name (e.g. 'Firefox', 'Terminal', 'VS Code').
     """
     if shutil.which("wmctrl"):
-        res = subprocess.run(f"wmctrl -a '{window_title_keyword}'", shell=True, capture_output=True, text=True)
+        res = subprocess.run(["wmctrl", "-a", window_title_keyword], capture_output=True, text=True)
         if res.returncode == 0:
             return f"Brought window matching '{window_title_keyword}' to focus."
     return f"Attempted to focus '{window_title_keyword}'."
@@ -219,7 +220,7 @@ def close_window_by_title(window_title_keyword: str) -> str:
         window_title_keyword: Name or title of the window to close.
     """
     if shutil.which("wmctrl"):
-        subprocess.run(f"wmctrl -c '{window_title_keyword}'", shell=True, capture_output=True)
+        subprocess.run(["wmctrl", "-c", window_title_keyword], capture_output=True)
         return f"Closed window matching '{window_title_keyword}'."
     return f"Attempted to close window '{window_title_keyword}'."
 
