@@ -559,6 +559,8 @@ EMBEDDED_HTML_PORTAL = """<!DOCTYPE html>
     </div>
 
     <div id="input-area">
+        <button id="mic-btn" onclick="toggleVoiceInput()" title="Speak Command" style="background:#0f766e;min-width:44px;">🎙️</button>
+        <button id="tts-btn" onclick="toggleAutoSpeak()" title="Toggle Voice Reply" style="background:#334155;min-width:44px;">🔊</button>
         <input type="text" id="user-input" placeholder="આરાધ્યાને આદેશ આપો (ગુજરાતી અથવા English)..." onkeydown="if(event.key==='Enter') sendMessage()">
         <button onclick="sendMessage()">મોકલો</button>
     </div>
@@ -601,10 +603,43 @@ EMBEDDED_HTML_PORTAL = """<!DOCTYPE html>
                 const data = await res.json();
                 container.innerHTML += `<div class="message aradhya-msg">${formatText(data.reply)}</div>`;
                 container.scrollTop = container.scrollHeight;
+                speakReply(data.reply);
                 updateStatus();
             } catch(e) {
                 container.innerHTML += `<div class="message aradhya-msg">Error communicating with Aradhya Cloud Sentinel.</div>`;
             }
+        }
+
+        let autoSpeak = true;
+        function toggleAutoSpeak() {
+            autoSpeak = !autoSpeak;
+            document.getElementById('tts-btn').textContent = autoSpeak ? '🔊' : '🔇';
+            if (!autoSpeak && window.speechSynthesis) window.speechSynthesis.cancel();
+        }
+
+        function speakReply(text) {
+            if (!autoSpeak || !window.speechSynthesis) return;
+            const clean = text.replace(/<[^>]+>/g, '').replace(/\*\*/g, '');
+            const utter = new SpeechSynthesisUtterance(clean);
+            utter.lang = /[\u0A80-\u0AFF]/.test(clean) ? 'gu-IN' : 'en-IN';
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(utter);
+        }
+
+        function toggleVoiceInput() {
+            const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SR) { alert('Voice recognition not supported in this browser.'); return; }
+            const rec = new SR();
+            rec.lang = 'en-IN';
+            rec.interimResults = false;
+            const btn = document.getElementById('mic-btn');
+            btn.textContent = '🔴';
+            rec.onresult = (e) => {
+                document.getElementById('user-input').value = e.results[0][0].transcript;
+                sendMessage();
+            };
+            rec.onend = () => { btn.textContent = '🎙️'; };
+            rec.start();
         }
 
         function sendQuick(txt) {
@@ -672,8 +707,16 @@ def handle_pending_tasks_endpoint():
 
 @app.post("/api/tasks/complete")
 def handle_complete_task_endpoint(req: TaskCompleteRequest):
-    """Endpoint for local laptop to report task completion."""
+    """Endpoint for local laptop to report task completion and push mobile notification."""
     success = agent_instance.complete_task(req.task_id, req.result, success=req.success)
+    try:
+        from core.mobile_notifier import notify_user
+        notify_user(
+            f"Aradhya Task {'Done' if req.success else 'Failed'}",
+            f"Task {req.task_id}: {str(req.result)[:300]}",
+        )
+    except Exception:
+        pass
     return {"status": "updated", "success": success}
 
 

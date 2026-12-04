@@ -1,12 +1,16 @@
-name: Run Aradhya Agent
+name: Run Aradhya Agent 24/7
 
 on:
+  schedule:
+    - cron: '*/30 * * * *'
   workflow_dispatch:
     inputs:
       prompt:
         description: 'Command or Instruction for Aradhya Agent'
         required: false
         default: 'Run self-diagnostics and report status'
+  repository_dispatch:
+    types: [aradhya-command]
 
 permissions:
   contents: read
@@ -29,5 +33,22 @@ jobs:
           pip install -r requirements.txt
 
       - name: Execute Aradhya Instruction
+        id: run_cmd
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          python main.py --prompt "${{ github.event.inputs.prompt }}" || true
+          PROMPT="${{ github.event.inputs.prompt || github.event.client_payload.prompt || 'Run self-diagnostics and report status' }}"
+          python main.py --prompt "$PROMPT" | tee aradhya_output.txt
+
+      - name: Notify Mobile (Vivo / Telegram / ntfy)
+        if: always()
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          SUMMARY=$(tail -c 800 aradhya_output.txt 2>/dev/null || echo "Run finished with status ${{ job.status }}")
+          python -m core.mobile_notifier "Aradhya GitHub (${{ job.status }})" "$SUMMARY"
