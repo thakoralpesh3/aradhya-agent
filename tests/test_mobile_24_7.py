@@ -38,3 +38,17 @@ def test_complete_task_triggers_notification():
         res = handle_complete_task_endpoint(TaskCompleteRequest(task_id="t1", result="Finished", success=True))
     assert res["status"] == "updated"
     notify_mock.assert_called_once()
+
+
+def test_pwa_routes_serve_manifest_and_sw():
+    from fastapi.testclient import TestClient
+    from cloud_mobile_bridge.mobile_agent_server import app
+    client = TestClient(app)
+    assert client.get("/").status_code == 200
+    m = client.get("/manifest.webmanifest")
+    assert m.status_code == 200
+    assert m.json()["display"] == "standalone"
+    sw = client.get("/sw.js")
+    assert sw.status_code == 200
+    assert "skipWaiting" in sw.text
+    assert client.get("/api/status").status_code == 200

@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: aradhya-cloud-voice-portal
+    env: python
+    rootDir: cloud_mobile_bridge
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn mobile_agent_server:app --host 0.0.0.0 --port $PORT
+    plan: free
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: NTFY_TOPIC
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false

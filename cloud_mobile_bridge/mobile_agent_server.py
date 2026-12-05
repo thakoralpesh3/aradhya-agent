@@ -387,6 +387,9 @@ EMBEDDED_HTML_PORTAL = """<!DOCTYPE html>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0d1117">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="/manifest.webmanifest">
     <title>Aradhya 24/7 Cloud Sentinel</title>
     <style>
         :root {
@@ -619,11 +622,14 @@ EMBEDDED_HTML_PORTAL = """<!DOCTYPE html>
 
         function speakReply(text) {
             if (!autoSpeak || !window.speechSynthesis) return;
-            const clean = text.replace(/<[^>]+>/g, '').replace(/\*\*/g, '');
+            const clean = text.replace(/<[^>]+>/g, '').replace(/[*][*]/g, '');
             const utter = new SpeechSynthesisUtterance(clean);
             utter.lang = /[\u0A80-\u0AFF]/.test(clean) ? 'gu-IN' : 'en-IN';
             window.speechSynthesis.cancel();
             window.speechSynthesis.speak(utter);
+        }
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js').catch(() => {});
         }
 
         function toggleVoiceInput() {
@@ -664,6 +670,30 @@ EMBEDDED_HTML_PORTAL = """<!DOCTYPE html>
 def serve_mobile_portal():
     """Serves the 24/7 mobile web portal for Aradhya."""
     return HTMLResponse(content=EMBEDDED_HTML_PORTAL)
+
+
+@app.get("/manifest.webmanifest")
+def serve_pwa_manifest():
+    """Serves PWA manifest so Chrome on Vivo phone can Add to Home Screen."""
+    return JSONResponse(
+        content={
+            "name": "Aradhya 24/7 Voice Agent",
+            "short_name": "Aradhya",
+            "start_url": "/",
+            "display": "standalone",
+            "background_color": "#0d1117",
+            "theme_color": "#0d1117",
+        },
+        media_type="application/manifest+json",
+    )
+
+
+@app.get("/sw.js")
+def serve_service_worker():
+    """Minimal Service Worker for PWA installability."""
+    from fastapi.responses import Response
+    sw = "self.addEventListener('install', () => self.skipWaiting());\nself.addEventListener('fetch', () => {});\n"
+    return Response(content=sw, media_type="application/javascript")
 
 
 @app.post("/api/chat")
