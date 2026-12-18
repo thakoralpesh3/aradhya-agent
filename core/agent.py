@@ -197,6 +197,15 @@ from tools.turbo_speed_tools import (
     inspect_laptop_performance_mode,
     toggle_turbo_performance_profile,
 )
+from tools.deskdive_bridge import (
+    deskdive_doctor,
+    deskdive_observe,
+    deskdive_click,
+    deskdive_type,
+    deskdive_hotkey,
+    deskdive_annotate,
+    deskdive_run_session,
+)
 from core.reflection import ReflectionEngine
 from core.voice_assistant import VoiceAssistant
 from core.network_resilience import execute_with_network_resume, is_network_error, check_internet_connection
@@ -545,6 +554,15 @@ class JarvisAgent:
         self.registry.register(boost_laptop_to_max_speed)
         self.registry.register(inspect_laptop_performance_mode)
         self.registry.register(toggle_turbo_performance_profile)
+
+        # DeskDive Native Rust Desktop Control & HUD Tools
+        self.registry.register(deskdive_doctor)
+        self.registry.register(deskdive_observe)
+        self.registry.register(deskdive_click)
+        self.registry.register(deskdive_type)
+        self.registry.register(deskdive_hotkey)
+        self.registry.register(deskdive_annotate)
+        self.registry.register(deskdive_run_session)
 
         # Load dynamic tools from skill store
         for name, fn in self.memory_mgr.skills.loaded_tools.items():

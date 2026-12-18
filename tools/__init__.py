@@ -162,6 +162,15 @@ from .turbo_speed_tools import (
     inspect_laptop_performance_mode,
     toggle_turbo_performance_profile,
 )
+from .deskdive_bridge import (
+    deskdive_doctor,
+    deskdive_observe,
+    deskdive_click,
+    deskdive_type,
+    deskdive_hotkey,
+    deskdive_annotate,
+    deskdive_run_session,
+)
 
 __all__ = [
     "ToolRegistry",
@@ -289,4 +298,11 @@ __all__ = [
     "boost_laptop_to_max_speed",
     "inspect_laptop_performance_mode",
     "toggle_turbo_performance_profile",
+    "deskdive_doctor",
+    "deskdive_observe",
+    "deskdive_click",
+    "deskdive_type",
+    "deskdive_hotkey",
+    "deskdive_annotate",
+    "deskdive_run_session",
 ]
